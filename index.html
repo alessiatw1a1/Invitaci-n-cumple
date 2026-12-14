@@ -178,7 +178,15 @@ button:hover {
   <p class="hint" id="hint">Toca el sobre para abrir tu invitación</p>
 
   <div class="invitation" id="invitation">
-
+    <iframe
+  id="youtubeMusic"
+  width="100%"
+  height="80"
+  src=""
+  style="display:none; border:0; border-radius:12px;"
+  allow="autoplay; encrypted-media"
+  allowfullscreen>
+</iframe>
     <h2>¡Celebremos juntos! 🎂</h2>
 
     <p>
@@ -187,9 +195,9 @@ button:hover {
     </p>
 
     <div class="details">
-      <p>🎀 <strong>Fecha:</strong> Próximamente</p>
-      <p>🕒 <strong>Hora:</strong> Por confirmar</p>
-      <p>📍 <strong>Lugar:</strong> Por confirmar</p>
+      <p>🎀 <strong>Fecha:</strong> 19/12</p>
+      <p>🕒 <strong>Hora:</strong> 17hrs/p>
+      <p>📍 <strong>Lugar:</strong> la union 3506</p>
     </div>
 
     <p>Espero que puedas acompañarme. 💗</p>
@@ -220,7 +228,11 @@ function openLetter() {
 }
 
 function confirmar() {
-  alert("¡Gracias! Espero verte en mi cumpleaños. 💗");
+  const video = document.getElementById("youtubeMusic");
+  video.src = "https://www.youtube.com/embed/iBvy9us4zF0?autoplay=1&playsinline=1";
+  video.style.display = "block";
+
+  alert("¡Gracias por confirmar! 💗");
 }
 
 let audioContext;
