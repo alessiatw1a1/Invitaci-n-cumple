@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi invitación de cumpleaños</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0, #fce4ec);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #873d59;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 430px;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+.envelope {
+  position: relative;
+  width: 260px;
+  height: 170px;
+  background: #e9a5bd;
+  margin: 55px auto 25px;
+  cursor: pointer;
+  border-radius: 5px;
+  box-shadow: 0 12px 25px #a75d7850;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-top: 100px solid #d77e9f;
+  transform-origin: top;
+  transition: transform 0.8s;
+  z-index: 3;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.letter {
+  position: absolute;
+  background: #fff9fb;
+  width: 220px;
+  height: 135px;
+  left: 20px;
+  bottom: 10px;
+  transition: transform 0.8s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+}
+
+.envelope.open .letter {
+  transform: translateY(-110px);
+}
+
+.heart {
+  position: absolute;
+  top: 65px;
+  left: 110px;
+  z-index: 4;
+  font-size: 35px;
+}
+
+.envelope.open .heart {
+  display: none;
+}
+
+.hint {
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.invitation {
+  display: none;
+  background: #fff9fb;
+  border: 2px solid #e9a5bd;
+  border-radius: 22px;
+  padding: 30px 22px;
+  box-shadow: 0 10px 30px #a75d7830;
+  animation: appear 1s ease;
+}
+
+.invitation.show {
+  display: block;
+}
+
+.invitation h2 {
+  font-size: 29px;
+  color: #b84e78;
+}
+
+.invitation p {
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.details {
+  background: #fce4ec;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 20px 0;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  background: #c75b83;
+  color: white;
+  padding: 13px 22px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:hover {
+  background: #a83d68;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>💕 ¡Estás invitado! 💕</h1>
+  <p class="subtitle">Tengo una invitación especial para ti...</p>
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="letter">💌</div>
+    <div class="heart">❤️</div>
+  </div>
+
+  <p class="hint" id="hint">Toca el sobre para abrir tu invitación</p>
+
+  <div class="invitation" id="invitation">
+
+    <h2>¡Celebremos juntos! 🎂</h2>
+
+    <p>
+      Quiero invitarte a celebrar un día muy especial:
+      ¡mi cumpleaños!
+    </p>
+
+    <div class="details">
+      <p>🎀 <strong>Fecha:</strong> Próximamente</p>
+      <p>🕒 <strong>Hora:</strong> Por confirmar</p>
+      <p>📍 <strong>Lugar:</strong> Por confirmar</p>
+    </div>
+
+    <p>Espero que puedas acompañarme. 💗</p>
+
+    <button onclick="confirmar()">
+      Confirmar asistencia 💌
+    </button>
+
+    <button onclick="musica()" id="musicButton">
+      ♫ Activar música
+    </button>
+
+    <p id="musicStatus"></p>
+
+  </div>
+
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("envelope").classList.add("open");
+
+  document.getElementById("hint").style.display = "none";
+
+  setTimeout(function() {
+    document.getElementById("invitation").classList.add("show");
+  }, 700);
+}
+
+function confirmar() {
+  alert("¡Gracias! Espero verte en mi cumpleaños. 💗");
+}
+
+let audioContext;
+let oscillator;
+let playing = false;
+
+function musica() {
+  if (!playing) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    const notes = [523, 659, 784, 659, 587, 698, 784, 523];
+    let index = 0;
+
+    function playNote() {
+      if (!playing) return;
+
+      oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.frequency.value = notes[index % notes.length];
+      oscillator.type = "sine";
+
+      gain.gain.setValueAtTime(0.06, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(
+        0.001, audioContext.currentTime + 0.35
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 0.35);
+
+      index++;
+      setTimeout(playNote, 400);
+    }
+
+    playing = true;
+    audioContext.resume();
+    playNote();
+
+    document.getElementById("musicButton").textContent = "♫ Detener música";
+  } else {
+    playing = false;
+    audioContext.close();
+
+    document.getElementById("musicButton").textContent = "♫ Activar música";
+  }
+}
+</script>
+
+</body>
+</html>
